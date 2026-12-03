@@ -8,7 +8,7 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
 
-  const categories = ["All", "AI/ML", "Full Stack", "Systems"];
+  const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
 
   const filteredProjects = activeCategory === "All"
     ? projects
