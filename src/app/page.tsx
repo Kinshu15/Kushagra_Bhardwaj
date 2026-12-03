@@ -4,7 +4,7 @@ import { useState } from "react";
 import { portfolioData, Project } from "../data/portfolioData";
 
 export default function Home() {
-  const { personal, socialLinks, skillCategories, projects, experiences } = portfolioData;
+  const { personal, socialLinks, skillCategories, projects } = portfolioData;
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
 
@@ -23,7 +23,6 @@ export default function Home() {
           <a href="#about" className="nav-link">About</a>
           <a href="#projects" className="nav-link">Projects</a>
           <a href="#skills" className="nav-link">Skills</a>
-          <a href="#experience" className="nav-link">Experience</a>
           <a href="#contact" className="nav-link">Contact</a>
         </nav>
       </header>
@@ -240,34 +239,6 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Experience Section */}
-        <section id="experience" className="section">
-          <div className="section-header">
-            <h2 className="section-title">Experience & Background</h2>
-          </div>
-
-          <div className="experience-list">
-            {experiences.map((exp, index) => (
-              <div key={index} className="experience-item">
-                <div className="experience-header">
-                  <span className="experience-role">
-                    {exp.role} · <span className="experience-company">{exp.company}</span>
-                  </span>
-                  <span className="experience-period">{exp.period}</span>
-                </div>
-                <p className="experience-desc">{exp.description}</p>
-                {exp.highlights && exp.highlights.length > 0 && (
-                  <ul className="experience-highlights">
-                    {exp.highlights.map((hl, i) => (
-                      <li key={i}>{hl}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
             ))}
           </div>
